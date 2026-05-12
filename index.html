@@ -4,56 +4,76 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kindertanzen – TG Würzburg-Heidingsfeld</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #f9fbfd;
+      background-color: #f7f9fc;
       color: #333;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     header {
-      background-color: #1e4a7b; /* Vereinsblau */
+      background: linear-gradient(135deg, #1e4a7b, #2d6bb0);
       color: white;
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 3rem 1rem;
     }
 
     header img {
-      max-height: 80px;
+      max-height: 90px;
       display: block;
       margin: 0 auto 1rem;
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: 2.2rem;
       margin: 0.5rem 0;
     }
 
     header p {
-      margin: 0.5rem 0 1rem;
+      margin: 0.5rem 0 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .header-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .top-btn {
       display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.8rem 1.4rem;
-      background: #fff;
+      padding: 0.9rem 1.5rem;
+      background: white;
       color: #1e4a7b;
       font-weight: bold;
       text-decoration: none;
       border-radius: 8px;
-      transition: background 0.3s, color 0.3s;
+      transition: 0.3s;
     }
+
     .top-btn:hover {
       background: #16365a;
-      color: #fff;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .secondary-btn:hover {
+      background: white;
+      color: #1e4a7b;
     }
 
     main {
-      max-width: 900px;
+      max-width: 1000px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
@@ -65,39 +85,39 @@
 
     .hero img {
       max-width: 100%;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
 
     section {
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
     }
 
     h2 {
       color: #1e4a7b;
-      border-bottom: 2px solid #1e4a7b;
+      border-bottom: 2px solid #d9e5f5;
       padding-bottom: 0.5rem;
       margin-bottom: 1rem;
-      font-size: 1.5rem;
+      font-size: 1.7rem;
     }
 
     ul {
-      padding-left: 1.2rem;
+      padding-left: 1.3rem;
     }
 
     .info-box {
-      background: #e9f1fa;
-      padding: 1rem 1.5rem;
-      border-left: 4px solid #1e4a7b;
-      margin-bottom: 1.5rem;
-      border-radius: 8px;
+      background: white;
+      padding: 1.5rem;
+      border-left: 5px solid #1e4a7b;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
     form {
-      background: #f4f8fc;
-      padding: 1.5rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      background: white;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
     }
 
     form label {
@@ -107,151 +127,322 @@
       color: #1e4a7b;
     }
 
-    form input, form textarea {
+    form input,
+    form textarea {
       width: 100%;
-      padding: 0.7rem;
-      margin-bottom: 1.2rem;
+      padding: 0.8rem;
+      margin-bottom: 1.3rem;
       border: 1px solid #ccc;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 1rem;
+      box-sizing: border-box;
     }
 
     form button {
       background: #1e4a7b;
       color: white;
-      padding: 0.9rem 1.5rem;
+      padding: 1rem;
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 1.1rem;
       width: 100%;
+      font-size: 1rem;
+      transition: 0.3s;
     }
 
     form button:hover {
       background: #16365a;
     }
 
-    footer {
-      text-align: center;
-      font-size: 0.9rem;
-      color: #777;
-      margin: 2rem 0;
-      padding: 1rem;
+    .project-section {
+      margin-top: 5rem;
     }
 
-    /* 📱 Mobile Optimierung */
-    @media (max-width: 600px) {
-      header {
-        padding: 1.5rem 1rem;
-      }
+    .project-card {
+      background: white;
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    .lang-label {
+      display: inline-block;
+      background: #1e4a7b;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 700px) {
 
       h1 {
-        font-size: 1.6rem;
+        font-size: 1.7rem;
       }
 
       h2 {
-        font-size: 1.3rem;
+        font-size: 1.4rem;
       }
 
-      body {
-        font-size: 1rem;
+      header {
+        padding: 2rem 1rem;
       }
 
+      .project-card,
+      form,
       .info-box {
-        font-size: 0.95rem;
-        padding: 1rem;
-      }
-
-      form input, form textarea {
-        font-size: 1rem;
-        padding: 0.8rem;
-      }
-
-      form button {
-        font-size: 1rem;
-        padding: 1rem;
+        padding: 1.4rem;
       }
     }
   </style>
 </head>
+
 <body>
 
-  <header>
-    <img src="logo.png" alt="TG Würzburg-Heidingsfeld Logo">
-    <h1>Kindertanzen beim TG Würzburg-Heidingsfeld</h1>
-    <p>Von 1861 e. V. – Bewegung mit Freude und Musik</p>
-    <a href="#kontakt" class="top-btn">Kontakt aufnehmen</a>
-  </header>
+<header>
 
-  <main>
-    <div class="hero">
-      <img src="tanz.jpg" alt="Kinder beim Tanzen">
+  <img src="logo.png" alt="TG Würzburg-Heidingsfeld Logo">
+
+  <h1>Kindertanzen beim TG Würzburg-Heidingsfeld</h1>
+
+  <p>Bewegung, Musik und ganz viel Spaß für Kinder ab 5 Jahren</p>
+
+  <div class="header-buttons">
+    <a href="#kontakt" class="top-btn">Kontakt aufnehmen</a>
+    <a href="#projekt" class="top-btn secondary-btn">Projekt</a>
+  </div>
+
+</header>
+
+<main>
+
+  <div class="hero">
+    <img src="tanz.jpg" alt="Kinder beim Tanzen">
+  </div>
+
+  <section>
+
+    <div class="info-box">
+
+      <strong>📍 Ort:</strong> Dachjugendhalle, TG Würzburg-Heidingsfeld<br>
+      <strong>📅 Wann:</strong> Donnerstag<br>
+      <strong>⏰ Uhrzeit:</strong> 16:30 – 17:30 Uhr<br>
+      <strong>👧👦 Alter:</strong> ab 5 Jahren<br>
+      <strong>👩 Trainerin:</strong> Nicole
+
     </div>
 
-    <section>
-      <div class="info-box">
-        <strong>📍 Ort:</strong> Wiesenweg 2, 97084 Würzburg<br>
-        <strong>📅 Start:</strong> Donnerstag, 13.11.2025 – Schnupperstunde 16:15 – 17:15 Uhr<br>
-        <strong>Alter:</strong> 5 – 8 Jahre<br>
-        <strong>Trainerin:</strong> Nicole
-      </div>
-    </section>
+  </section>
 
-    <section>
-      <h2>Unsere Stunden</h2>
-      <p>Kinder erleben Tanz auf spielerische Weise – abwechslungsreich und altersgerecht:</p>
-      <ul>
-        <li>Kurz & lustig: Aufwärmspiele</li>
-        <li>Kreativ: Kleine Choreografien</li>
-        <li>Musikalisch: Instrumente & Rhythmusspiele</li>
-        <li>Förderung von Koordination, Sozialkompetenz & natürlich: ganz viel Spaß!</li>
-      </ul>
-    </section>
+  <section>
 
-    <section>
-      <h2>Warum Kindertanzen?</h2>
-      <ul>
-        <li>Fördert Motorik & Körperbewusstsein</li>
-        <li>Stärkt Selbstvertrauen & Ausdruck</li>
-        <li>Spielerisches Lernen von Teamgeist</li>
-      </ul>
-    </section>
+    <h2>Unsere Stunden</h2>
 
-    <section>
-      <h2>Zur Stunde mitbringen</h2>
-      <ul>
-        <li>Sportliche Kleidung</li>
-        <li>Rutschfeste Socken oder Turnschläppchen</li>
-        <li>Wasserflasche</li>
-      </ul>
-      <p><strong>Teilnahme ohne Mitgliedschaft?</strong> ✅ Ja – Schnupperstunde möglich!</p>
-    </section>
+    <p>
+      Unsere Tanzstunden sind kindgerecht aufgebaut:
+      kurze Aufwärmspiele, kleine Choreografien,
+      Rhythmusspiele und kreative Bewegungsaufgaben.
+    </p>
 
-    <section id="kontakt">
-      <h2>Kontakt</h2>
-      <p>📧 <a href="mailto:kindertanzen@proton.me">kindertanzen@proton.me</a></p>
+    <ul>
+      <li>Förderung von Motorik & Körpergefühl</li>
+      <li>Stärkung von Selbstvertrauen und Ausdruck</li>
+      <li>Spielerisches Lernen in der Gruppe</li>
+      <li>Ganz viel Freude an Musik und Bewegung</li>
+    </ul>
 
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <label for="name">Name des Kindes</label>
-        <input type="text" name="name" id="name" placeholder="z. B. Lea Müller" required>
+  </section>
 
-        <label for="age">Alter des Kindes</label>
-        <input type="text" name="age" id="age" placeholder="z. B. 6 Jahre" required>
+  <section>
 
-        <label for="email">E-Mail der Eltern</label>
-        <input type="email" name="email" id="email" placeholder="z. B. familie.mueller@mail.de" required>
+    <h2>Mitbringen</h2>
 
-        <label for="message">Nachricht</label>
-        <textarea name="message" id="message" rows="4" placeholder="z. B. Wir möchten zur Schnupperstunde kommen."></textarea>
+    <ul>
+      <li>Bequeme Kleidung</li>
+      <li>Rutschfeste Socken oder Turnschläppchen</li>
+      <li>Wasserflasche</li>
+    </ul>
 
-        <button type="submit">Absenden</button>
-      </form>
-    </section>
-  </main>
+    <p>
+      <strong>Teilnahme ohne Mitgliedschaft?</strong>
+      Ja – Schnupperstunde möglich.
+    </p>
 
-  <footer>
-    © 2025 TG Würzburg-Heidingsfeld von 1861 e. V.
-  </footer>
+  </section>
+
+  <section id="kontakt">
+
+    <h2>Kontakt</h2>
+
+    <p>
+      📧
+      <a href="mailto:kindertanzen@proton.me">
+        kindertanzen@proton.me
+      </a>
+    </p>
+
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+      <label for="name">Name des Kindes</label>
+      <input
+        type="text"
+        name="name"
+        id="name"
+        placeholder="z. B. Lea Müller"
+        required
+      >
+
+      <label for="age">Alter des Kindes</label>
+      <input
+        type="text"
+        name="age"
+        id="age"
+        placeholder="z. B. 6 Jahre"
+        required
+      >
+
+      <label for="email">E-Mail der Eltern</label>
+      <input
+        type="email"
+        name="email"
+        id="email"
+        placeholder="z. B. familie.mueller@mail.de"
+        required
+      >
+
+      <label for="message">Nachricht</label>
+      <textarea
+        name="message"
+        id="message"
+        rows="4"
+        placeholder="z. B. Wir möchten zur Schnupperstunde kommen."
+      ></textarea>
+
+      <button type="submit">Absenden</button>
+
+    </form>
+
+  </section>
+
+  <!-- PROJEKTSEKTION -->
+
+  <section id="projekt" class="project-section">
+
+    <h2>Projektbeitrag – Communication in Action</h2>
+
+    <div class="project-card">
+
+      <div class="lang-label">English</div>
+
+      <h2>Follow-Up Activity</h2>
+
+      <p>
+        Referring to the training
+        <strong>“Communication in Action” in Tallinn</strong>,
+        I organised and facilitated a 90-minute online workshop
+        for youth workers and students interested in non-formal education.
+      </p>
+
+      <p>
+        The aim was to introduce reflection as an essential part
+        of the learning process and to share practical tools that
+        can be applied in youth work and educational settings.
+      </p>
+
+      <p>
+        The session included a short theoretical input on types
+        of reflection, an interactive group activity,
+        and a guided reflection discussion.
+        Participants worked in small groups and shared
+        their experiences and insights.
+      </p>
+
+      <p>
+        As a result, participants gained a better understanding
+        of how reflection supports learning and became more aware
+        of group dynamics and communication processes.
+      </p>
+
+      <p>
+        I was responsible for designing and facilitating the session,
+        guiding the discussion, and creating a safe and engaging
+        learning environment.
+      </p>
+
+      <p>
+        This activity helped me apply the competences developed
+        during the project, especially in facilitation,
+        communication and structuring learning processes.
+      </p>
+
+    </div>
+
+    <div class="project-card">
+
+      <div class="lang-label">Deutsch</div>
+
+      <h2>Follow-Up Aktivität</h2>
+
+      <p>
+        Im Anschluss an das Training
+        <strong>„Communication in Action“ in Tallinn</strong>
+        organisierte und leitete ich einen 90-minütigen
+        Online-Workshop für Jugendleiter*innen und Studierende
+        mit Interesse an non-formaler Bildung.
+      </p>
+
+      <p>
+        Ziel war es, Reflexion als wichtigen Bestandteil
+        des Lernprozesses vorzustellen und praktische Methoden
+        für die Jugendarbeit und Bildungsarbeit zu vermitteln.
+      </p>
+
+      <p>
+        Die Einheit bestand aus einem kurzen theoretischen Input,
+        einer interaktiven Gruppenaktivität und einer angeleiteten
+        Reflexionsrunde.
+      </p>
+
+      <p>
+        Die Teilnehmenden entwickelten ein besseres Verständnis dafür,
+        wie Reflexion Lernprozesse unterstützt und wie Gruppendynamiken
+        sowie Kommunikation bewusst wahrgenommen werden können.
+      </p>
+
+      <p>
+        Ich war verantwortlich für die Planung und Moderation
+        der Einheit sowie für die Gestaltung einer sicheren
+        und motivierenden Lernatmosphäre.
+      </p>
+
+      <p>
+        Die Aktivität half mir dabei, die im Projekt entwickelten
+        Kompetenzen praktisch anzuwenden – insbesondere im Bereich
+        Facilitation, Kommunikation und Strukturierung
+        von Lernprozessen.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  © 2026 TG Würzburg-Heidingsfeld von 1861 e. V.
+
+</footer>
 
 </body>
 </html>
